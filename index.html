@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코딩마스터 최쌤의 AI 아트 강의 | 미드저니 회화 기법 핵심 가이드</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .light-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    }
+    .light-card:hover {
+      border-color: #a5b4fc;
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.12), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
+      transform: translateY(-2px);
+    }
+    .brand-glow {
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.18);
+    }
+    .naver-green-bg {
+      background-color: #03C75A;
+    }
+  </style>
+
+  <!-- Global JavaScript Logic -->
+  <script>
+    // ================= JEJU RANDOM DATA =================
+    const jejuLandscapes = [
+      { en: "emerald ocean and white sand at Hyeopjae Beach", ko: "협재해변의 에메랄드빛 바다" },
+      { en: "golden canola flower field near Seongsan Ilchulbong", ko: "성산일출봉의 노란 유채꽃 밭" },
+      { en: "misty cedar trees along Saryeoni Forest path", ko: "사려니숲길의 안개 낀 삼나무 숲" },
+      { en: "volcanic basalt rocks along Seopjikoji coastline", ko: "섭지코지의 검은 현무암 해안가" },
+      { en: "serene sunset over Hallasan mountain peak", ko: "한라산 정상 위로 지는 노을" },
+      { en: "spinning giant windmills on Sinchang Wind Coastal Road", ko: "신창풍차해안도로의 거대한 풍차" },
+      { en: "dense mossy forest of Gotjawal", ko: "생명력 넘치는 곶자왈 이끼 숲" },
+      { en: "blooming red camellia flower garden in Wimi", ko: "위미리의 붉은 동백나무 정원" }
+    ];
+
+    const jejuSubjects = [
+      { en: "a cute orange tabby cat sitting on a stone wall", ko: "돌담 위의 귀여운 치즈 고양이" },
+      { en: "a Jeju black pig wearing stylish round sunglasses", ko: "선글라스를 낀 귀여운 제주 흑돼지" },
+      { en: "a lonely red wooden lighthouse standing proudly", ko: "홀로 서있는 빨간 목조 등대" },
+      { en: "a haenyeo diver holding a traditional net floating basket", ko: "망사리를 든 해녀 여인" },
+      { en: "a majestic white horse grazing peacefully", ko: "풀을 뜯는 우아한 백마" },
+      { en: "a cozy retro pastel camper van", ko: "포근한 빈티지 캠핑카" }
+    ];
+
+    const jejuStyles = [
+      { label: "유화 · Impasto (임파스토)", prefix: "An expressive oil painting of", suffix: "heavy impasto technique, thick visible brushstrokes, rich physical paint texture, palette knife marks" },
+      { label: "유화 · Glazing (글레이징)", prefix: "A classical glazed oil painting of", suffix: "transparent glazing technique, luminous layered oil colors, subtle depth" },
+      { label: "유화 · Wet on Dry (웨이트 온 드라이)", prefix: "A detailed oil painting of", suffix: "wet-on-dry technique, crisp precise details over dried underpainting" },
+      { label: "유화 · Knife Painting (나이프 페인팅)", prefix: "A modern knife oil painting of", suffix: "bold palette knife strokes, sharp geometric paint edges" },
+      { label: "유화 · Blending (블렌딩)", prefix: "A smooth oil painting of", suffix: "seamless color blending, soft gradient brushwork, polished tonal transitions" },
+      { label: "유화 · Barim (바림)", prefix: "An atmospheric oil painting of", suffix: "soft Barim gradation technique, gentle fading oil wash" },
+      { label: "유화 · Pointillism (점묘)", prefix: "A pointillism oil painting of", suffix: "meticulous tiny dots of pure color, optical color mixing style" },
+      { label: "수채화 · Wet in Wet (웨트 인 웨트)", prefix: "A dreamy watercolor illustration of", suffix: "wet-on-wet technique, soft fluid gradient wash, delicate translucency" },
+      { label: "수채화 · Wet on Dry (웨트 온 드라이)", prefix: "A crisp watercolor painting of", suffix: "wet-on-dry technique, sharp precise details, clean edges" },
+      { label: "수채화 · Dry Brush (갈필)", prefix: "A textured watercolor painting of", suffix: "dry brush technique, rough textured strokes, scratchy pigment details" },
+      { label: "수채화 · Lifting (닦아 내기)", prefix: "A soft watercolor illustration of", suffix: "pigment lifting technique, blotted soft highlights" },
+      { label: "수채화 · Scraping (긁어내기)", prefix: "A detailed watercolor sketch of", suffix: "scraping technique, etched sharp white lines into paint" },
+      { label: "수채화 · Water Bloom (물 자국 만들기)", prefix: "An expressive watercolor painting of", suffix: "water bloom technique, accidental water rings, organic pigment back-runs" }
+    ];
+
+    function randomizeJejuAll() {
+      const randLand = Math.floor(Math.random() * jejuLandscapes.length);
+      const randSubj = Math.floor(Math.random() * jejuSubjects.length);
+      const randStyle = Math.floor(Math.random() * jejuStyles.length);
+
+      const landscape = jejuLandscapes[randLand];
+      const subject = jejuSubjects[randSubj];
+      const style = jejuStyles[randStyle];
+
+      const landSlot = document.getElementById('jejuLandscapeSlot');
+      const subjSlot = document.getElementById('jejuSubjectSlot');
+      const styleSlot = document.getElementById('jejuStyleSlot');
+
+      if (landSlot) landSlot.innerText = landscape.ko;
+      if (subjSlot) subjSlot.innerText = subject.ko;
+      if (styleSlot) styleSlot.innerText = style.label;
+
+      const fullPrompt = `${style.prefix} ${subject.en} at ${landscape.en}, in Jeju, ${style.suffix}`;
+      const koTranslation = `${subject.ko}가 ${landscape.ko} 배경에 위치한 [${style.label}] 기법의 제주 프롬프트`;
+
+      const promptOut = document.getElementById('jejuPromptOutput');
+      const koOut = document.getElementById('jejuKoOutput');
+      if (promptOut) promptOut.innerText = fullPrompt;
+      if (koOut) koOut.innerText = koTranslation;
+    }
+
+    // Copy Text Function
+    function copyText(elementId, btnElement) {
+      const targetElem = document.getElementById(elementId);
+      if (!targetElem) return;
+      const textToCopy = targetElem.innerText.trim();
+      
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = textToCopy;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.left = "-9999px";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      
+      try {
+        document.execCommand('copy');
+        showToast("미드저니 프롬프트가 복사되었습니다!");
+        
+        const originalText = btnElement.innerHTML;
+        btnElement.innerHTML = `<i class="fa-solid fa-check"></i> 복사 완료!`;
+        btnElement.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'bg-orange-600', 'hover:bg-orange-700');
+        btnElement.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        
+        setTimeout(() => {
+          btnElement.innerHTML = originalText;
+          btnElement.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          if (elementId === 'jejuPromptOutput') {
+            btnElement.classList.add('bg-orange-600', 'hover:bg-orange-700');
+          } else {
+            btnElement.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+          }
+        }, 2000);
+
+      } catch (err) {
+        showToast("복사에 실패했습니다. 직접 선택하여 복사해주세요.");
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    // Show Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      if (!toast || !toastMsg) return;
+      
+      toastMsg.innerText = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2500);
+    }
+
+    // Filter Cards by Category
+    function filterCategory(category) {
+      const cards = document.querySelectorAll('.prompt-card');
+      const tabs = document.querySelectorAll('.tab-btn');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+        tab.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+
+      const tabIdMap = {
+        'all': 'btn-all',
+        'why-mj': 'btn-why-mj',
+        'oil-technique': 'btn-oil-technique',
+        'oil': 'btn-oil',
+        'watercolor-technique': 'btn-watercolor-technique',
+        'watercolor': 'btn-watercolor',
+        'jeju': 'btn-jeju',
+        'parameter': 'btn-parameter'
+      };
+
+      const activeTabId = tabIdMap[category];
+      if (activeTabId) {
+        const activeTab = document.getElementById(activeTabId);
+        if(activeTab) {
+          activeTab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+          activeTab.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+        }
+      }
+
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      randomizeJejuAll();
+
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          const query = e.target.value.toLowerCase();
+          const cards = document.querySelectorAll('.prompt-card');
+
+          cards.forEach(card => {
+            const text = card.innerText.toLowerCase();
+            if (text.includes(query)) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      }
+    });
+  </script>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar relative bg-gradient-to-br from-indigo-50/60 via-slate-50 to-sky-50/60">
+
+  <!-- Floating Watermark Logo Badge (Screen Bottom-Left) -->
+  <div class="fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-3 bg-white/90 border border-indigo-200 backdrop-blur-md px-4 py-2.5 rounded-full brand-glow pointer-events-none select-none">
+    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white text-xs font-bold shadow-md">
+      <i class="fa-solid fa-code"></i>
+    </div>
+    <div class="flex flex-col">
+      <span class="text-[10px] text-indigo-600 font-bold tracking-wider uppercase">Official Lecture Series</span>
+      <span class="text-xs font-black text-slate-800">코딩마스터 최쌤의 AI 아트 Class</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-4 lg:px-8 py-3.5 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Brand Logo Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-indigo-500/20">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-bold rounded-md">
+              <i class="fa-solid fa-award mr-1"></i>코딩마스터 최쌤
+            </span>
+            <span class="text-xs text-slate-500 font-medium">핵심가이드</span>
+          </div>
+          <h1 class="text-lg md:text-xl font-black text-slate-900">
+            미드저니 회화 기법 (V8.1 & V6.1 지원)
+          </h1>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div class="relative flex-1 md:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input type="text" id="searchInput" placeholder="기법, 키워드, 주제 검색..." 
+                 class="w-full pl-9 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all shadow-sm">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Category Tabs -->
+  <section class="max-w-7xl mx-auto px-4 lg:px-8 pt-6 pb-2 w-full">
+    <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="filterCategory('all')" id="btn-all" class="tab-btn active bg-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/20">
+          <i class="fa-solid fa-border-all mr-1"></i>전체 보기
+        </button>
+        <button onclick="filterCategory('why-mj')" id="btn-why-mj" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1 text-indigo-500"></i>왜 미드저니인가?
+        </button>
+        <button onclick="filterCategory('oil-technique')" id="btn-oil-technique" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-book-open mr-1 text-amber-600"></i>유화기법
+        </button>
+        <button onclick="filterCategory('oil')" id="btn-oil" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-paint-roller mr-1 text-amber-500"></i>유채화기법 프롬프트
+        </button>
+        <button onclick="filterCategory('watercolor-technique')" id="btn-watercolor-technique" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-book mr-1 text-cyan-600"></i>수채화기법
+        </button>
+        <button onclick="filterCategory('watercolor')" id="btn-watercolor" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-droplet mr-1 text-cyan-500"></i>수채화기법 프롬프트
+        </button>
+        <button onclick="filterCategory('jeju')" id="btn-jeju" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-umbrella-beach mr-1 text-orange-500"></i>제주의 아름다움(In Jeju)
+        </button>
+        <button onclick="filterCategory('parameter')" id="btn-parameter" class="tab-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition-all">
+          <i class="fa-solid fa-sliders mr-1 text-emerald-500"></i>파라미터란?
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 py-4 w-full flex-1">
+    <div id="promptGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+
+      <!-- ================= 1. WHY MIDJOURNEY SECTION ================= -->
+      <div class="prompt-card light-card md:col-span-2 lg:col-span-2 rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 border-2 border-indigo-200 bg-white shadow-sm" data-category="why-mj">
+        <div>
+          <div class="flex items-center gap-2 text-indigo-600 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="px-3 py-1 bg-indigo-50 border border-indigo-200 rounded-full flex items-center gap-1.5">
+              <i class="fa-solid fa-star text-indigo-600"></i> 핵심가이드 · 미드저니의 독특성
+            </span>
+          </div>
+          
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">
+            왜 미드저니가 AI아트의 핵심 AI가 되었는가?
+          </h2>
+          <p class="text-xs md:text-sm text-slate-600 mb-6 leading-relaxed">
+            다른 이미지 AI(DALL-E, Stable Diffusion 등)가 매끈하고 차가운 디지털 그래픽 결과를 낼 때, **미드저니는 유화의 두터운 마띠에르, 수채화의 종이 결 번짐, 빛의 중첩과 고전 명화 특유의 유기적 질감을 가장 깊이 있게 구현**해내는 유일한 AI 엔진입니다.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm mb-2">
+                <i class="fa-solid fa-palette"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mb-1">실물 회화 질감</h3>
+              <p class="text-xs text-slate-600">물감 덩어리(Impasto)와 종이 요철 결(Cold-press)을 입체적으로 재현합니다.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm mb-2">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mb-1">독자적 예술 파라미터</h3>
+              <p class="text-xs text-slate-600"><code class="text-indigo-800 font-bold">--style raw</code> 및 <code class="text-indigo-800 font-bold">--weird</code> 등 독창적 조율 옵션을 제공합니다.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm mb-2">
+                <i class="fa-solid fa-sun"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mb-1">입체적 광원 해석</h3>
+              <p class="text-xs text-slate-600">고전 명화의 극적인 명암법(Chiaroscuro)과 빛의 반사를 자연스럽게 연출합니다.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+              <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm mb-2">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mb-1">일관된 화풍 커스텀</h3>
+              <p class="text-xs text-slate-600">자신만의 고유한 회화 그림체를 지속하여 연작 시리즈를 만들 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 2. OIL PAINTING THEORY (유화기법 TAB) ================= -->
+      <div class="prompt-card light-card md:col-span-2 lg:col-span-2 rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 border-2 border-emerald-300 bg-white shadow-sm" data-category="oil-technique">
+        <div>
+          <!-- Header Bar -->
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 naver-green-bg text-white rounded-full text-xs font-black flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-book-bookmark"></i> 네이버 지식백과 미술백과 사전 정의
+            </span>
+            <a href="https://terms.naver.com/entry.naver?docId=2797657&cid=55612&categoryId=55612" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl text-xs font-bold hover:bg-emerald-100 transition-all shadow-sm">
+              <i class="fa-solid fa-globe text-emerald-600"></i>
+              <span>네이버 지식백과 유화 원문 보기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">
+            🎨 전통 유화(Oil Painting) 7대 핵심 기법과 미드저니 적용
+          </h2>
+
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <strong>유화(油畵 / Oil Painting)란?</strong><br>
+            안료를 <strong>건성유(아마인유, 호두유 등)</strong>에 개어 캔버스에 그리는 대표적 서양화 기법입니다. 물감이 천천히 건조되는 특성 덕분에 **두터운 질감(Impasto)**부터 **투명한 레이어(Glazing)**, **부드러운 블렌딩(Blending)**, **점묘법(Pointillism)**에 이르기까지 무한한 표현 스펙트럼을 지닙니다.
+          </p>
+
+          <!-- 7 Oil Painting Techniques Summary Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs mb-4">
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">1. 임파스토 (Impasto)</span>
+              <p class="text-slate-600 leading-relaxed">물감을 두껍게 덧발라 입체적인 붓 자국과 마띠에르 질감을 강조하는 기법.</p>
+            </div>
+
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">2. 글레이징 (Glazing)</span>
+              <p class="text-slate-600 leading-relaxed">투명한 물감을 마른 밑색 위에 얇게 겹쳐 발라 영롱하고 깊은 빛을 만듦.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">3. 웨트 온 드라이 (Wet on Dry)</span>
+              <p class="text-slate-600 leading-relaxed">완전히 마른 바탕 위에 덧칠하여 경계가 번지지 않고 정밀하게 묘사함.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">4. 나이프 페인팅 (Knife Painting)</span>
+              <p class="text-slate-600 leading-relaxed">붓 대신 팔레트 나이프로 물감을 펴 발라 과감하고 날카로운 면을 표현.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">5. 블렌딩 (Blending)</span>
+              <p class="text-slate-600 leading-relaxed">색상의 경계면을 부드럽게 문질러 자연스러운 그라데이션을 형성함.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">6. 바림 (Barim Gradation)</span>
+              <p class="text-slate-600 leading-relaxed">진한 색에서 점차 옅게 풀어지도록 칠하여 은은한 분위기를 연출.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50 sm:col-span-2 lg:col-span-3">
+              <span class="font-extrabold text-amber-900 text-sm block mb-1">7. 점묘법 (Pointillism)</span>
+              <p class="text-slate-600 leading-relaxed">순색의 작은 점들을 촘촘히 찍어 시각적 색채 혼합과 인상주의적 빛을 표현.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= 3. WATERCOLOR THEORY (수채화기법 TAB) ================= -->
+      <div class="prompt-card light-card md:col-span-2 lg:col-span-2 rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 border-2 border-cyan-300 bg-white shadow-sm" data-category="watercolor-technique">
+        <div>
+          <!-- Header Bar -->
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 naver-green-bg text-white rounded-full text-xs font-black flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-book-bookmark"></i> 네이버 지식백과 미술백과 사전 정의
+            </span>
+            <a href="https://terms.naver.com/entry.naver?docId=2797654&cid=55612&categoryId=55612" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-50 border border-cyan-300 text-cyan-900 rounded-xl text-xs font-bold hover:bg-cyan-100 transition-all shadow-sm">
+              <i class="fa-solid fa-globe text-cyan-600"></i>
+              <span>네이버 지식백과 수채화 원문 보기</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">
+            💧 전통 수채화(Watercolor) 6대 핵심 기법과 미드저니 적용
+          </h2>
+
+          <p class="text-xs md:text-sm text-slate-700 leading-relaxed mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <strong>수채화(水彩畵 / Watercolor)란?</strong><br>
+            물에 녹는 수용성 안료를 사용해 종이 위에 투명하고 맑은 채색을 구현하는 회화 기법입니다. 물의 양과 종이의 습도 조절이 핵심이며, **웨트 인 웨트(번지기), 웨트 온 드라이, 갈필, 닦아 내기, 긁어내기, 물 자국 만들기** 등 다채로운 물의 흔적으로 청초함을 전달합니다.
+          </p>
+
+          <!-- 6 Watercolor Techniques Summary Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs mb-4">
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">1. 웨트 인 웨트 (Wet in Wet)</span>
+              <p class="text-slate-600 leading-relaxed">젖은 종이 위에 물감을 떨어뜨려 경계선 없이 자연스럽게 번지게 하는 습윤 기법.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">2. 웨트 온 드라이 (Wet on Dry)</span>
+              <p class="text-slate-600 leading-relaxed">마른 바탕 위에 젖은 붓으로 칠해 윤곽을 선명하고 정교하게 묘사하는 기법.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">3. 갈필 (Dry Brush)</span>
+              <p class="text-slate-600 leading-relaxed">물기가 거의 없는 붓으로 쓸어내려 거친 질감과 나뭇결을 표현.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">4. 닦아 내기 (Lifting)</span>
+              <p class="text-slate-600 leading-relaxed">천이나 스펀지로 물감을 닦아내어 하이라이트와 빛을 표현함.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">5. 긁어내기 (Scraping)</span>
+              <p class="text-slate-600 leading-relaxed">도구로 물감이 마르기 전 긁어 종이의 흰색을 드러내 세밀한 선 연출.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-cyan-200 bg-cyan-50/50">
+              <span class="font-extrabold text-cyan-900 text-sm block mb-1">6. 물 자국 만들기 (Water Bloom)</span>
+              <p class="text-slate-600 leading-relaxed">추가 물방울을 떨어뜨려 가장자리가 물결처럼 퍼지는 독특한 자국을 형성.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= 4. JEJU RANDOM GENERATOR WIDGET ================= -->
+      <div class="prompt-card light-card md:col-span-2 lg:col-span-2 rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 border-2 border-orange-200 bg-gradient-to-br from-orange-50/40 via-white to-amber-50/30 shadow-md" data-category="jeju">
+        <div>
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <span class="px-3.5 py-1 bg-orange-100 text-orange-800 border border-orange-200 rounded-full text-xs font-black flex items-center gap-1.5">
+              <i class="fa-solid fa-umbrella-beach text-orange-600"></i> 제주의 아름다움 고정 키워드: <code class="text-orange-900 bg-white px-2 py-0.5 rounded border border-orange-300 font-mono">in Jeju</code>
+            </span>
+            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-lg">
+              ✨ 원클릭 무작위 조합 슬롯
+            </span>
+          </div>
+
+          <h3 class="text-2xl font-black text-slate-900 mb-2">
+            🏝️ 제주의 아름다움 (In Jeju) - 무작위 프롬프트 생성기
+          </h3>
+          <p class="text-xs md:text-sm text-slate-600 mb-6 leading-relaxed">
+            버튼을 누를 때마다 고정 키워드 <strong class="text-orange-600 font-bold">'in Jeju'</strong>와 제주의 풍경, 피사체, 그리고 13가지 대표 회화 기법이 파라미터 수식어 없이 깔끔한 문장 형태 프롬프트로 무작위 자동 조합됩니다.
+          </p>
+
+          <!-- Current Random Picks Display Slots -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-[11px] font-extrabold text-orange-600 block mb-1">🌄 제주 풍경</span>
+              <p id="jejuLandscapeSlot" class="text-xs font-bold text-slate-800 truncate"></p>
+            </div>
+
+            <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-[11px] font-extrabold text-indigo-600 block mb-1">🎨 피사체</span>
+              <p id="jejuSubjectSlot" class="text-xs font-bold text-slate-800 truncate"></p>
+            </div>
+
+            <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
+              <span class="text-[11px] font-extrabold text-purple-600 block mb-1">🖌️ 회화 기법 (유화/수채화)</span>
+              <p id="jejuStyleSlot" class="text-xs font-bold text-slate-800 truncate"></p>
+            </div>
+          </div>
+
+          <!-- Big Single Random Button -->
+          <div class="flex items-center gap-3 mb-6">
+            <button onclick="randomizeJejuAll()" class="w-full bg-gradient-to-r from-orange-500 via-amber-500 to-indigo-600 hover:from-orange-600 hover:to-indigo-700 text-white font-black text-sm px-6 py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-dice text-xl"></i> 🎲 제주 프롬프트 무작위 생성 (START)
+            </button>
+          </div>
+
+          <!-- Output Box -->
+          <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 shadow-inner relative group">
+            <div class="text-xs text-slate-400 font-mono mb-2 flex items-center justify-between">
+              <span class="flex items-center gap-1.5 font-bold text-orange-400">
+                <i class="fa-solid fa-terminal"></i> GENERATED PROMPT
+              </span>
+              <span class="text-[10px] bg-orange-900/60 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded font-mono font-bold">
+                Fixed: in Jeju
+              </span>
+            </div>
+
+            <p id="jejuPromptOutput" class="text-sm md:text-base text-indigo-100 font-mono break-words leading-relaxed select-all mb-3"></p>
+
+            <div class="pt-2.5 border-t border-slate-800 flex items-start gap-2 text-xs text-slate-300">
+              <i class="fa-solid fa-language text-indigo-400 mt-0.5"></i>
+              <span id="jejuKoOutput" class="leading-normal"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex items-center justify-between pt-5 mt-5 border-t border-slate-200/80">
+          <div class="flex gap-1.5 flex-wrap">
+            <span class="px-2.5 py-1 bg-orange-100 text-orange-800 text-xs font-bold rounded-lg">#InJeju</span>
+            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-lg">#순수문장생성</span>
+          </div>
+          <button onclick="copyText('jejuPromptOutput', this)" class="bg-orange-600 hover:bg-orange-700 text-white text-xs font-black px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-md shadow-orange-600/20">
+            <i class="fa-regular fa-copy text-sm"></i> 제주 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 5. OIL PAINTING PROMPTS (7가지 유채화기법 파라미터 제외 버전) ================= -->
+
+      <!-- Oil 1: 임파스토 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Impasto
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">두터운 질감</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Impasto : 두터운 질감</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            물감을 두껍게 덧발라 입체적인 붓자국과 마띠에르를 극대화하는 프롬프트입니다.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="impasto.png" alt="임파스토 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-1" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              An oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, heavy impasto technique, thick visible brushstrokes, rich physical paint texture, palette knife marks
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Impasto</span>
+          <button onclick="copyText('p-oil-1', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 2: 글레이징 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Glazing
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">투명 덧칠 레이어</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Glazing : 투명 덧칠 레이어</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            투명한 물감을 겹쳐 발라 속에서 영롱한 빛이 우러나오도록 연출하는 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="glazing.png" alt="글래이징 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-2" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              An oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, transparent glazing technique, luminous layered oil colors, subtle depth and translucency, radiant inner glow
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Glazing</span>
+          <button onclick="copyText('p-oil-2', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 3: 웨트 온 드라이 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Wet on Dry
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">마른 바탕 위 덧칠</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Wet on Dry : 마른 바탕 위 덧칠</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            마른 밑칠 위에 덧칠하여 번짐 없이 선명하고 정밀한 디테일을 살리는 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="wetondry.png" alt="웨이트 온 드라이 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-3" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              An oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, wet-on-dry technique, crisp precise details over dried underpainting, clean sharp edges, high clarity oil brushwork
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#WetOnDry</span>
+          <button onclick="copyText('p-oil-3', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 4: 나이프 페인팅 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Knife Painting
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">나이프 터치</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Knife Painting : 나이프 페인팅</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            나이프로 물감을 펴 발라 과감하고 날카로운 면 처리를 돋보이게 하는 프롬프트입니다.
+          </p>
+          
+
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="knif.png" alt="팔레트 나이프 유화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-4" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A modern knife oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, bold palette knife strokes, sharp geometric paint edges, layered oil texture, dramatic knife scraping
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#KnifePainting</span>
+          <button onclick="copyText('p-oil-4', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 5: 블렌딩 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Blending
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">부드러운 혼합</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Blending : 블렌딩</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            색상의 경계면을 부드럽게 문질러 매끄러운 그라데이션을 만드는 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="blanding.png" alt="블랜딩 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-5" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A smooth oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, seamless color blending, soft gradient brushwork, polished tonal transitions, delicate harmony of light and shadow
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Blending</span>
+          <button onclick="copyText('p-oil-5', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 6: 바림 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Barim
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">은근한 바림</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Barim : 바림</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            한쪽은 진하게 칠하고 다른 쪽으로 갈수록 옅게 풀어지도록 칠하는 바림 기법 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="barim.png" alt="바림 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-6" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              An oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, soft Barim gradation technique, gentle fading oil wash, delicate color dissolution from dark to light, atmospheric mist
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Barim</span>
+          <button onclick="copyText('p-oil-6', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Oil 7: 점묘 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="oil">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-paint-roller"></i> 유채화기법 프롬프트 · Pointillism
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">점묘 화법</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• Pointillism : 점묘</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            순색의 작은 점들을 촘촘히 찍어 광학적 색채 혼합을 일으키는 점묘법 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="point.png" alt="점묘 유화 풍경화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-oil-7" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A pointillism oil painting of Hallasan mountain and traditional basalt stone walls in Jeju, meticulous tiny dots of pure color, optical color mixing, Georges Seurat inspired dot technique, vibrant luminous atmosphere
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Pointillism</span>
+          <button onclick="copyText('p-oil-7', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 6. WATERCOLOR PROMPTS (수채화기법 프롬프트 - 6가지 기법) ================= -->
+
+      <!-- Watercolor 1: 웨트 인 웨트 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Wet in Wet
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">웨트 인 웨트</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 웨트 인 웨트 (Wet in Wet)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            젖은 종이 위에 물감을 얹어 경계선 없이 몽환적으로 퍼지는 수채화 습윤 기법 프롬프트입니다.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="wetin.png" alt="웨트 인 웨트 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-1" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A watercolor illustration of Hallasan mountain and traditional basalt stone walls in Jeju, wet-on-wet technique, soft fluid gradient wash, delicate translucency
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#WetInWet</span>
+          <button onclick="copyText('p-water-1', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Watercolor 2: 웨트 온 드라이 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Wet on Dry
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">웨트 온 드라이</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 웨트 온 드라이 (Wet on Dry)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            마른 종이 위에 새로운 물감을 얹어 번짐 없이 깨끗하고 세밀하게 묘사하는 프롬프트입니다.
+          </p>
+
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="weton.png" alt="웨트 온 드라이 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-2" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A detailed watercolor painting of Hallasan mountain and traditional basalt stone walls in Jeju, wet-on-dry brush technique, precise translucent layers, clean sharp edges
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#WetOnDry</span>
+          <button onclick="copyText('p-water-2', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Watercolor 3: 갈필 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Dry Brush
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">갈필</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 갈필 (Dry Brush)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            물기가 거의 없는 붓으로 거칠게 긁어내듯 쓸어내려 질감을 표현하는 수채화 프롬프트입니다.
+          </p>
+          
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="garfil.png" alt="갈필 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-3" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A watercolor painting of Hallasan mountain and traditional basalt stone walls in Jeju, dry brush technique, rough textured strokes, scratchy pigment details, expressive texture
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#DryBrush</span>
+          <button onclick="copyText('p-water-3', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Watercolor 4: 닦아 내기 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Lifting
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">닦아 내기</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 닦아 내기 (Lifting)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            물감을 칠한 뒤 천이나 스펀지로 일부를 닦아내어 맑은 하이라이트 광원을 만드는 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="dag.png" alt="닦아내기 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-4" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A watercolor painting of Hallasan mountain and traditional basalt stone walls in Jeju, pigment lifting technique, blotted soft highlights, wiped-away watercolor wash revealing paper white
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Lifting</span>
+          <button onclick="copyText('p-water-4', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Watercolor 5: 긁어내기 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Scraping
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">긁어내기</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 긁어내기 (Scraping)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            도구로 종이 표면을 긁어내어 흰 종이 결을 드러내는 섬세한 선 묘사 수채화 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="grg.png" alt="긁어내기 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-5" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A watercolor illustration of Hallasan mountain and traditional basalt stone walls in Jeju, scraping technique, etched sharp white lines into wet paint, scraped paper texture
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#Scraping</span>
+          <button onclick="copyText('p-water-5', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Watercolor 6: 물 자국 만들기 -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="watercolor">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i> 수채화기법 프롬프트 · Water Bloom
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">물 자국 만들기</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">• 물 자국 만들기 (Water Bloom)</h3>
+          <p class="text-xs text-slate-600 mb-5 leading-relaxed">
+            물방울을 추가해 물결처럼 퍼지며 독특한 수채화 물 자국(Water rings)을 형성하는 프롬프트입니다.
+          </p>
+          <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 group">
+            <img src="water.png" alt="물자국 수채화 예시" class="w-full aspect-[16/9] object-cover group-hover:scale-105 transition-all duration-300">
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 mb-4 relative shadow-inner">
+            <div class="text-xs text-slate-400 font-mono mb-1 flex items-center justify-between">
+              <span>PROMPT</span>
+              <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-indigo-300 font-sans">순수 텍스트 프롬프트</span>
+            </div>
+            <p id="p-water-6" class="text-sm text-indigo-200 font-mono break-words leading-relaxed select-all">
+              A watercolor painting of Hallasan mountain and traditional basalt stone walls in Jeju, water bloom technique, accidental water rings, organic pigment back-runs, beautiful water marks
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[11px] font-medium rounded-md">#WaterBloom</span>
+          <button onclick="copyText('p-water-6', this)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+            <i class="fa-regular fa-copy"></i> 프롬프트 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= 7. MIDJOURNEY PARAMETERS GUIDE ================= -->
+
+      <!-- Parameter Card 1: V8.1 Model Specific Guidance -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="parameter">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info"></i> 파라미터 · V8.1 회화 표현 팁
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">최신 V8.1 핵심</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">V8.1에서의 회화 표현 노하우</h3>
+          <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+            V8.1은 기본적으로 (SD mode)로 출력되어 붓터치와 마띠에르를 정교하게 잡아냅니다.
+          </p>
+          
+          <div class="space-y-3 my-4 text-xs">
+            <div class="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-100">
+              <span class="font-bold text-indigo-800 font-mono text-sm block mb-1">1. Stylize 조절 (추천: --stylize 150~300)</span>
+              <p class="text-slate-700 leading-relaxed">
+                V8.1은 AI 자체 예술성이 강화되어 <code class="text-indigo-900 font-bold bg-white px-1 rounded">--stylize 750+</code> 이상 높이면 형태 왜곡이 심해질 수 있습니다. 회화적 질감을 살릴 때 <strong>150~300 수치</strong>가 가장 안정적입니다.
+              </p>
+            </div>
+
+            <div class="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-100">
+              <span class="font-bold text-indigo-800 font-mono text-sm block mb-1">2. 기본 HD 해상도</span>
+              <p class="text-slate-700 leading-relaxed">
+                별도의 Up-scale 명령어 없이도 HD 선명도를 유지하므로 수채화 종이 결이나 나이프 터치 입체감이 더 선명하게 묘사됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center font-medium">
+          <span>💡 최신 V8.1 설정 기준</span>
+          <span class="text-indigo-600 font-bold">V8.1 Alpha</span>
+        </div>
+      </div>
+
+      <!-- Parameter Card 2: Raw & Weird Deep Dive -->
+      <div class="prompt-card light-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300" data-category="parameter">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200 rounded-full text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-code"></i> 파라미터 · Raw & Weird
+            </span>
+            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-lg">특수 제어 기능</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">미드저니 파라미터: --style raw & --weird</h3>
+          <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+            미드저니 고유의 자동 미형화(Auto-aesthetic) 필터를 끄거나 독창적이고 기이한 시각적 분위기를 불어넣는 핵심 파라미터입니다.
+          </p>
+          
+          <div class="space-y-3 my-4 text-xs">
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+              <span class="font-bold text-indigo-700 font-mono text-sm block mb-1">--style raw (Raw 모드)</span>
+              <p class="text-slate-700 leading-relaxed mb-2">
+                자동 미화 필터를 해제하여 텍스트 그대로의 원시(Raw) 상태 프롬프트를 직관적으로 반영합니다.
+              </p>
+              <div class="bg-slate-900 text-indigo-200 p-2 rounded-lg font-mono text-[11px]">
+                /imagine prompt child's drawing of a cat --raw
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 shadow-sm">
+              <span class="font-bold text-purple-700 font-mono text-sm block mb-1">--weird [0 ~ 3000] 또는 --w</span>
+              <p class="text-slate-700 leading-relaxed mb-2">
+                실험적이고 기묘한(Quirky) 시각 요소를 주입하여 독창적이고 초현실적인 그림을 연출합니다.
+              </p>
+              <div class="bg-slate-900 text-indigo-200 p-2 rounded-lg font-mono text-[11px]">
+                /imagine prompt a frog in outer space --w 1500
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center font-medium">
+          <span>💡 미드저니 공식 제어 기능</span>
+          <span class="text-indigo-600 font-bold">V5.1 / V6.1 / V8.1 지원</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 mt-12 text-center text-xs text-slate-500 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-rose-500 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <div class="text-left">
+          <p class="font-extrabold text-slate-800">코딩마스터 최쌤의 AI 아트 시그니처 강의 시리즈</p>
+          <p class="text-[11px] text-slate-500">웹 페이지 배포 / 수강생 공유 / 수업용 템플릿 사용 가능</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full text-[11px] font-bold">
+          <i class="fa-solid fa-check text-emerald-600"></i> 미드저니 v8.1 / v6.1 검증 완료
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-50 border border-slate-800">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toastMsg">프롬프트가 클립보드에 복사되었습니다!</span>
+  </div>
+
+</body>
+</html>
